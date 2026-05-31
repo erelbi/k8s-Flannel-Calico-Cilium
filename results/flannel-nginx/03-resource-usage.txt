@@ -1,0 +1,147 @@
+========================================
+ SONUÇ: Kaynak Tüketimi — flannel-nginx
+ Tarih: Sun 31 May 23:34:03 +03 2026
+========================================
+
+=== POD LİSTESİ ===
+NAME                                    READY   STATUS    RESTARTS      AGE
+coredns-6dc87b5c58-qdggx                1/1     Running   0             60m
+coredns-6dc87b5c58-vhpkm                1/1     Running   0             60m
+kube-flannel-fft8x                      1/1     Running   0             60m
+kube-flannel-qds5w                      1/1     Running   0             60m
+kube-flannel-rhdk4                      1/1     Running   0             60m
+kube-proxy-6qsfk                        1/1     Running   0             60m
+kube-proxy-p94nv                        1/1     Running   0             60m
+kube-proxy-vqfws                        1/1     Running   0             60m
+---
+NAME                                        READY   STATUS    RESTARTS      AGE   IP           NODE            NOMINATED NODE   READINESS GATES
+ngf-nginx-gateway-fabric-794cc89cdf-q58xh   2/2     Running   1 (11m ago)   11m   10.244.0.5   talos-3y5-3to   <none>           <none>
+---
+NAME                      READY   STATUS    RESTARTS   AGE     IP           NODE            NOMINATED NODE   READINESS GATES
+whoami-6849d795cb-2pl82   1/1     Running   0          7m54s   10.244.1.6   talos-ek8-5k3   <none>           <none>
+whoami-6849d795cb-9lbj5   1/1     Running   0          8m1s    10.244.0.7   talos-3y5-3to   <none>           <none>
+whoami-6849d795cb-gmlch   1/1     Running   0          8m1s    10.244.1.5   talos-ek8-5k3   <none>           <none>
+whoami-6849d795cb-jsjdj   1/1     Running   0          7m54s   10.244.1.7   talos-ek8-5k3   <none>           <none>
+
+=== BOŞ DURUM (yük öncesi) ===
+-- Node --
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   118m         6%       839Mi           57%         
+talos-ek8-5k3   104m         5%       688Mi           47%         
+talos-nb8-x1b   201m         10%      1215Mi          91%         
+-- kube-system (CNI + kube-proxy) --
+NAME                                    CPU(cores)   MEMORY(bytes)   
+coredns-6dc87b5c58-qdggx                2m           12Mi            
+coredns-6dc87b5c58-vhpkm                2m           12Mi            
+kube-flannel-fft8x                      10m          30Mi            
+kube-flannel-qds5w                      9m           31Mi            
+kube-flannel-rhdk4                      10m          12Mi            
+kube-proxy-6qsfk                        1m           26Mi            
+kube-proxy-p94nv                        1m           25Mi            
+kube-proxy-vqfws                        1m           31Mi            
+-- nginx-gateway --
+NAME                                        CPU(cores)   MEMORY(bytes)   
+ngf-nginx-gateway-fabric-794cc89cdf-q58xh   4m           23Mi            
+-- test-app --
+NAME                      CPU(cores)   MEMORY(bytes)   
+whoami-6849d795cb-2pl82   1m           7Mi             
+whoami-6849d795cb-9lbj5   1m           7Mi             
+whoami-6849d795cb-gmlch   1m           6Mi             
+whoami-6849d795cb-jsjdj   1m           6Mi             
+
+=== YÜK ALTINDA (60s, c=50) ===
+--- Örnek 1/6 (23:34:09) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   118m         6%       839Mi           57%         
+talos-ek8-5k3   104m         5%       688Mi           47%         
+talos-nb8-x1b   201m         10%      1215Mi          91%         
+  CNI pods:
+kube-flannel-fft8x                      10m          30Mi            
+kube-flannel-qds5w                      9m           31Mi            
+kube-flannel-rhdk4                      10m          12Mi            
+kube-proxy-6qsfk                        1m           26Mi            
+kube-proxy-p94nv                        1m           25Mi            
+  Gateway pods:
+NAME                                        CPU(cores)   MEMORY(bytes)   
+ngf-nginx-gateway-fabric-794cc89cdf-q58xh   4m           23Mi            
+--- Örnek 2/6 (23:34:19) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   513m         26%      838Mi           57%         
+talos-ek8-5k3   410m         21%      688Mi           47%         
+talos-nb8-x1b   214m         10%      1214Mi          91%         
+  CNI pods:
+kube-flannel-fft8x                      10m          30Mi            
+kube-flannel-qds5w                      17m          31Mi            
+kube-flannel-rhdk4                      8m           11Mi            
+kube-proxy-6qsfk                        1m           26Mi            
+kube-proxy-p94nv                        1m           25Mi            
+  Gateway pods:
+NAME                                        CPU(cores)   MEMORY(bytes)   
+ngf-nginx-gateway-fabric-794cc89cdf-q58xh   144m         24Mi            
+--- Örnek 3/6 (23:34:29) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   513m         26%      838Mi           57%         
+talos-ek8-5k3   410m         21%      688Mi           47%         
+talos-nb8-x1b   214m         10%      1214Mi          91%         
+  CNI pods:
+kube-flannel-fft8x                      10m          30Mi            
+kube-flannel-qds5w                      17m          31Mi            
+kube-flannel-rhdk4                      8m           11Mi            
+kube-proxy-6qsfk                        1m           26Mi            
+kube-proxy-p94nv                        1m           25Mi            
+  Gateway pods:
+NAME                                        CPU(cores)   MEMORY(bytes)   
+ngf-nginx-gateway-fabric-794cc89cdf-q58xh   144m         24Mi            
+--- Örnek 4/6 (23:34:39) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   906m         46%      841Mi           57%         
+talos-ek8-5k3   876m         44%      687Mi           47%         
+talos-nb8-x1b   204m         10%      1216Mi          91%         
+  CNI pods:
+kube-flannel-fft8x                      8m           31Mi            
+kube-flannel-qds5w                      12m          31Mi            
+kube-flannel-rhdk4                      8m           11Mi            
+kube-proxy-6qsfk                        1m           26Mi            
+kube-proxy-p94nv                        1m           25Mi            
+  Gateway pods:
+NAME                                        CPU(cores)   MEMORY(bytes)   
+ngf-nginx-gateway-fabric-794cc89cdf-q58xh   165m         26Mi            
+--- Örnek 5/6 (23:34:49) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   798m         40%      841Mi           57%         
+talos-ek8-5k3   649m         33%      688Mi           47%         
+talos-nb8-x1b   222m         11%      1203Mi          90%         
+  CNI pods:
+kube-flannel-fft8x                      6m           30Mi            
+kube-flannel-qds5w                      11m          31Mi            
+kube-flannel-rhdk4                      6m           11Mi            
+kube-proxy-6qsfk                        1m           26Mi            
+kube-proxy-p94nv                        1m           25Mi            
+  Gateway pods:
+NAME                                        CPU(cores)   MEMORY(bytes)   
+ngf-nginx-gateway-fabric-794cc89cdf-q58xh   122m         25Mi            
+--- Örnek 6/6 (23:35:00) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   798m         40%      841Mi           57%         
+talos-ek8-5k3   649m         33%      688Mi           47%         
+talos-nb8-x1b   222m         11%      1203Mi          90%         
+  CNI pods:
+kube-flannel-fft8x                      6m           30Mi            
+kube-flannel-qds5w                      11m          31Mi            
+kube-flannel-rhdk4                      6m           11Mi            
+kube-proxy-6qsfk                        1m           26Mi            
+kube-proxy-p94nv                        1m           25Mi            
+  Gateway pods:
+NAME                                        CPU(cores)   MEMORY(bytes)   
+ngf-nginx-gateway-fabric-794cc89cdf-q58xh   122m         25Mi            
+
+=== SOĞUMA (yük sonrası) ===
+-- Node --
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   547m         28%      840Mi           57%         
+talos-ek8-5k3   530m         27%      689Mi           47%         
+talos-nb8-x1b   189m         9%       1204Mi          90%         
+-- nginx-gateway --
+NAME                                        CPU(cores)   MEMORY(bytes)   
+ngf-nginx-gateway-fabric-794cc89cdf-q58xh   145m         25Mi            
+========================================

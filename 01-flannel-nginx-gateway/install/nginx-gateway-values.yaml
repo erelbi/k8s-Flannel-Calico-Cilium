@@ -1,0 +1,9 @@
+# Nginx Gateway Fabric Helm değerleri
+service:
+  type: LoadBalancer
+  # MetalLB tarafından 192.168.122.200-220 aralığından IP atanacak
+
+nginxGateway:
+  replicaCount: 1
+
+# GatewayClass adı: "nginx"

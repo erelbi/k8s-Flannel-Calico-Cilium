@@ -1,0 +1,149 @@
+========================================
+ SONUÇ: Kaynak Tüketimi — calico-envoy
+ Tarih: Sun 31 May 23:58:09 +03 2026
+========================================
+
+=== POD LİSTESİ ===
+NAME                                       READY   STATUS    RESTARTS   AGE   IP                NODE            NOMINATED NODE   READINESS GATES
+calico-kube-controllers-7fb66b57d8-q82nj   1/1     Running   0          17m   10.244.2.3        talos-nb8-x1b   <none>           <none>
+calico-node-sjs54                          1/1     Running   0          17m   192.168.122.73    talos-nb8-x1b   <none>           <none>
+calico-node-tw22p                          1/1     Running   0          17m   192.168.122.151   talos-ek8-5k3   <none>           <none>
+calico-node-v9z28                          1/1     Running   0          17m   192.168.122.235   talos-3y5-3to   <none>           <none>
+calico-typha-7cd577cf46-47ps8              1/1     Running   0          17m   192.168.122.73    talos-nb8-x1b   <none>           <none>
+calico-typha-7cd577cf46-gh57t              1/1     Running   0          17m   192.168.122.235   talos-3y5-3to   <none>           <none>
+NAME                                                    READY   STATUS    RESTARTS   AGE     IP              NODE            NOMINATED NODE   READINESS GATES
+envoy-gateway-54b5784d84-dcfqf                          1/1     Running   0          9m57s   10.244.76.194   talos-ek8-5k3   <none>           <none>
+envoy-test-app-test-gateway-297670ea-78c4fd95b9-mmmx5   2/2     Running   0          4m30s   10.244.185.69   talos-3y5-3to   <none>           <none>
+NAME                      READY   STATUS    RESTARTS   AGE     IP              NODE            NOMINATED NODE   READINESS GATES
+whoami-6849d795cb-2ln4w   1/1     Running   0          5m52s   10.244.185.66   talos-3y5-3to   <none>           <none>
+whoami-6849d795cb-mq8d6   1/1     Running   0          5m51s   10.244.76.197   talos-ek8-5k3   <none>           <none>
+whoami-6849d795cb-qj7m2   1/1     Running   0          5m43s   10.244.185.67   talos-3y5-3to   <none>           <none>
+whoami-6849d795cb-s4tbr   1/1     Running   0          5m40s   10.244.185.68   talos-3y5-3to   <none>           <none>
+
+=== BOŞ DURUM ===
+-- Node --
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   233m         11%      963Mi           65%         
+talos-ek8-5k3   140m         7%       962Mi           65%         
+talos-nb8-x1b   759m         38%      1459Mi          109%        
+-- Calico --
+NAME                                       CPU(cores)   MEMORY(bytes)   
+calico-kube-controllers-7fb66b57d8-q82nj   3m           13Mi            
+calico-node-sjs54                          37m          145Mi           
+calico-node-tw22p                          17m          139Mi           
+calico-node-v9z28                          14m          182Mi           
+calico-typha-7cd577cf46-47ps8              12m          17Mi            
+calico-typha-7cd577cf46-gh57t              2m           24Mi            
+-- Envoy Gateway --
+NAME                                                    CPU(cores)   MEMORY(bytes)   
+envoy-gateway-54b5784d84-dcfqf                          2m           63Mi            
+envoy-test-app-test-gateway-297670ea-78c4fd95b9-mmmx5   130m         51Mi            
+-- test-app --
+NAME                      CPU(cores)   MEMORY(bytes)   
+whoami-6849d795cb-2ln4w   100m         10Mi            
+whoami-6849d795cb-mq8d6   1m           9Mi             
+whoami-6849d795cb-qj7m2   89m          7Mi             
+whoami-6849d795cb-s4tbr   28m          7Mi             
+
+=== YÜK ALTINDA (60s, c=50) ===
+--- Örnek 1/6 (23:58:14) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   233m         11%      963Mi           65%         
+talos-ek8-5k3   140m         7%       962Mi           65%         
+talos-nb8-x1b   759m         38%      1459Mi          109%        
+  Calico:
+calico-kube-controllers-7fb66b57d8-q82nj   3m           13Mi            
+calico-node-sjs54                          37m          145Mi           
+calico-node-tw22p                          17m          139Mi           
+calico-node-v9z28                          14m          182Mi           
+calico-typha-7cd577cf46-47ps8              12m          17Mi            
+  Envoy Gateway:
+envoy-gateway-54b5784d84-dcfqf                          2m           63Mi            
+envoy-test-app-test-gateway-297670ea-78c4fd95b9-mmmx5   130m         51Mi            
+--- Örnek 2/6 (23:58:24) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   167m         8%       967Mi           66%         
+talos-ek8-5k3   177m         9%       963Mi           65%         
+talos-nb8-x1b   705m         36%      1496Mi          112%        
+  Calico:
+calico-kube-controllers-7fb66b57d8-q82nj   7m           13Mi            
+calico-node-sjs54                          37m          145Mi           
+calico-node-tw22p                          17m          139Mi           
+calico-node-v9z28                          15m          182Mi           
+calico-typha-7cd577cf46-47ps8              12m          17Mi            
+  Envoy Gateway:
+envoy-gateway-54b5784d84-dcfqf                          2m           63Mi            
+envoy-test-app-test-gateway-297670ea-78c4fd95b9-mmmx5   69m          51Mi            
+--- Örnek 3/6 (23:58:35) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   1100m        56%      976Mi           66%         
+talos-ek8-5k3   410m         21%      963Mi           65%         
+talos-nb8-x1b   729m         37%      1488Mi          111%        
+  Calico:
+calico-kube-controllers-7fb66b57d8-q82nj   8m           19Mi            
+calico-node-sjs54                          30m          127Mi           
+calico-node-tw22p                          18m          139Mi           
+calico-node-v9z28                          19m          182Mi           
+calico-typha-7cd577cf46-47ps8              12m          17Mi            
+  Envoy Gateway:
+envoy-gateway-54b5784d84-dcfqf                          2m           63Mi            
+envoy-test-app-test-gateway-297670ea-78c4fd95b9-mmmx5   69m          51Mi            
+--- Örnek 4/6 (23:58:45) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   1235m        63%      973Mi           66%         
+talos-ek8-5k3   407m         20%      962Mi           65%         
+talos-nb8-x1b   769m         39%      1536Mi          115%        
+  Calico:
+calico-kube-controllers-7fb66b57d8-q82nj   4m           13Mi            
+calico-node-sjs54                          37m          127Mi           
+calico-node-tw22p                          14m          139Mi           
+calico-node-v9z28                          11m          182Mi           
+calico-typha-7cd577cf46-47ps8              13m          25Mi            
+  Envoy Gateway:
+envoy-gateway-54b5784d84-dcfqf                          2m           63Mi            
+envoy-test-app-test-gateway-297670ea-78c4fd95b9-mmmx5   372m         47Mi            
+--- Örnek 5/6 (23:58:55) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   1235m        63%      973Mi           66%         
+talos-ek8-5k3   407m         20%      962Mi           65%         
+talos-nb8-x1b   769m         39%      1536Mi          115%        
+  Calico:
+calico-kube-controllers-7fb66b57d8-q82nj   4m           13Mi            
+calico-node-sjs54                          37m          127Mi           
+calico-node-tw22p                          14m          139Mi           
+calico-node-v9z28                          11m          182Mi           
+calico-typha-7cd577cf46-47ps8              13m          25Mi            
+  Envoy Gateway:
+envoy-gateway-54b5784d84-dcfqf                          2m           63Mi            
+envoy-test-app-test-gateway-297670ea-78c4fd95b9-mmmx5   372m         47Mi            
+--- Örnek 6/6 (23:59:06) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   1220m        62%      981Mi           67%         
+talos-ek8-5k3   415m         21%      963Mi           65%         
+talos-nb8-x1b   740m         37%      1509Mi          113%        
+  Calico:
+calico-kube-controllers-7fb66b57d8-q82nj   10m          13Mi            
+calico-node-sjs54                          40m          127Mi           
+calico-node-tw22p                          21m          139Mi           
+calico-node-v9z28                          16m          182Mi           
+calico-typha-7cd577cf46-47ps8              13m          25Mi            
+  Envoy Gateway:
+envoy-gateway-54b5784d84-dcfqf                          3m           63Mi            
+envoy-test-app-test-gateway-297670ea-78c4fd95b9-mmmx5   368m         47Mi            
+
+=== SOĞUMA ===
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   1234m        63%      1045Mi          71%         
+talos-ek8-5k3   371m         19%      963Mi           65%         
+talos-nb8-x1b   810m         41%      1439Mi          107%        
+NAME                                       CPU(cores)   MEMORY(bytes)   
+calico-kube-controllers-7fb66b57d8-q82nj   7m           13Mi            
+calico-node-sjs54                          36m          127Mi           
+calico-node-tw22p                          17m          139Mi           
+calico-node-v9z28                          11m          182Mi           
+calico-typha-7cd577cf46-47ps8              14m          17Mi            
+calico-typha-7cd577cf46-gh57t              2m           23Mi            
+NAME                                                    CPU(cores)   MEMORY(bytes)   
+envoy-gateway-54b5784d84-dcfqf                          2m           63Mi            
+envoy-test-app-test-gateway-297670ea-78c4fd95b9-mmmx5   365m         47Mi            
+========================================

@@ -1,0 +1,198 @@
+========================================
+ SONUÇ: Throughput — calico-envoy
+ Tarih: Sun 31 May 23:55:29 +03 2026
+ URL  : http://192.168.122.200/
+========================================
+--- Eşzamanlılık: 10 | 30s ---
+
+Summary:
+  Total:	30.0056 secs
+  Slowest:	0.1006 secs
+  Fastest:	0.0002 secs
+  Average:	0.0045 secs
+  Requests/sec:	2217.4164
+  
+  Total data:	25580258 bytes
+  Size/request:	384 bytes
+
+Response time histogram:
+  0.000 [1]	|
+  0.010 [62205]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.020 [1163]	|■
+  0.030 [313]	|
+  0.040 [295]	|
+  0.050 [388]	|
+  0.060 [681]	|
+  0.070 [779]	|■
+  0.081 [536]	|
+  0.091 [163]	|
+  0.101 [11]	|
+
+
+Latency distribution:
+  10%% in 0.0004 secs
+  25%% in 0.0006 secs
+  50%% in 0.0012 secs
+  75%% in 0.0025 secs
+  90%% in 0.0059 secs
+  95%% in 0.0174 secs
+  99%% in 0.0711 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0012 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0034 secs
+  resp wait:	0.0044 secs, 0.0001 secs, 0.1006 secs
+  resp read:	0.0000 secs, 0.0000 secs, 0.0023 secs
+
+Status code distribution:
+  [200]	66535 responses
+
+
+
+
+--- Eşzamanlılık: 25 | 30s ---
+
+Summary:
+  Total:	30.0345 secs
+  Slowest:	0.2360 secs
+  Fastest:	0.0002 secs
+  Average:	0.0089 secs
+  Requests/sec:	2798.9465
+  
+  Total data:	32326854 bytes
+  Size/request:	384 bytes
+
+Response time histogram:
+  0.000 [1]	|
+  0.024 [74846]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.047 [4178]	|■■
+  0.071 [2742]	|■
+  0.094 [2101]	|■
+  0.118 [138]	|
+  0.142 [4]	|
+  0.165 [25]	|
+  0.189 [27]	|
+  0.212 [2]	|
+  0.236 [1]	|
+
+
+Latency distribution:
+  10%% in 0.0005 secs
+  25%% in 0.0009 secs
+  50%% in 0.0020 secs
+  75%% in 0.0060 secs
+  90%% in 0.0270 secs
+  95%% in 0.0541 secs
+  99%% in 0.0844 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0017 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0009 secs
+  resp wait:	0.0089 secs, 0.0002 secs, 0.2359 secs
+  resp read:	0.0000 secs, 0.0000 secs, 0.0030 secs
+
+Status code distribution:
+  [200]	84065 responses
+
+
+
+
+--- Eşzamanlılık: 50 | 30s ---
+
+Summary:
+  Total:	30.0601 secs
+  Slowest:	0.3849 secs
+  Fastest:	0.0001 secs
+  Average:	0.0157 secs
+  Requests/sec:	3181.9892
+  
+  Total data:	36784261 bytes
+  Size/request:	384 bytes
+
+Response time histogram:
+  0.000 [1]	|
+  0.039 [82127]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.077 [9807]	|■■■■■
+  0.116 [3166]	|■■
+  0.154 [110]	|
+  0.193 [372]	|
+  0.231 [38]	|
+  0.269 [6]	|
+  0.308 [21]	|
+  0.346 [0]	|
+  0.385 [3]	|
+
+
+Latency distribution:
+  10%% in 0.0006 secs
+  25%% in 0.0013 secs
+  50%% in 0.0040 secs
+  75%% in 0.0194 secs
+  90%% in 0.0504 secs
+  95%% in 0.0719 secs
+  99%% in 0.0958 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0027 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0034 secs
+  resp wait:	0.0156 secs, 0.0001 secs, 0.3849 secs
+  resp read:	0.0000 secs, 0.0000 secs, 0.0033 secs
+
+Status code distribution:
+  [200]	95651 responses
+
+
+
+
+--- Eşzamanlılık: 100 | 30s ---
+
+Summary:
+  Total:	30.0956 secs
+  Slowest:	0.4931 secs
+  Fastest:	0.0002 secs
+  Average:	0.0293 secs
+  Requests/sec:	3403.6925
+  
+  Total data:	39394128 bytes
+  Size/request:	384 bytes
+
+Response time histogram:
+  0.000 [1]	|
+  0.049 [78508]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.099 [20378]	|■■■■■■■■■■
+  0.148 [1604]	|■
+  0.197 [1542]	|■
+  0.247 [147]	|
+  0.296 [191]	|
+  0.345 [29]	|
+  0.394 [33]	|
+  0.444 [1]	|
+  0.493 [2]	|
+
+
+Latency distribution:
+  10%% in 0.0012 secs
+  25%% in 0.0033 secs
+  50%% in 0.0134 secs
+  75%% in 0.0466 secs
+  90%% in 0.0769 secs
+  95%% in 0.0918 secs
+  99%% in 0.1819 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0103 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0044 secs
+  resp wait:	0.0292 secs, 0.0002 secs, 0.4930 secs
+  resp read:	0.0000 secs, 0.0000 secs, 0.0042 secs
+
+Status code distribution:
+  [200]	102436 responses
+
+
+
+
+========================================

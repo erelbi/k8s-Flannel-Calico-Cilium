@@ -1,0 +1,19 @@
+========================================
+ SONUÇ: Yük Dağılımı — flannel-nginx
+ Tarih: Sun 31 May 23:26:59 +03 2026
+========================================
+Toplam istek : 500
+Başarılı     : 500
+Hata         : 0
+Pod sayısı   : 4
+Beklenen/pod : 125
+
+--- Pod Dağılımı ---
+  whoami-6849d795cb-2pl82 | 123 istek | %24.6 | sapma: -1.6%
+  whoami-6849d795cb-9lbj5 | 118 istek | %23.6 | sapma: -5.6%
+  whoami-6849d795cb-gmlch | 129 istek | %25.8 | sapma: +3.2%
+  whoami-6849d795cb-jsjdj | 130 istek | %26.0 | sapma: +4.0%
+
+Dengesizlik oranı: %9.6
+Değerlendirme: ICEL dağılım (<%10)
+========================================

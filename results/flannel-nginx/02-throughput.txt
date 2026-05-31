@@ -1,0 +1,210 @@
+========================================
+ SONUÇ: Throughput — flannel-nginx
+ Tarih: Sun 31 May 23:27:20 +03 2026
+ URL  : http://192.168.122.200/
+========================================
+
+--- Eşzamanlılık: 10 | 30s ---
+
+Summary:
+  Total:	45.5328 secs
+  Slowest:	11.2130 secs
+  Fastest:	0.0002 secs
+  Average:	0.0049 secs
+  Requests/sec:	1397.2793
+  
+  Total data:	18640953 bytes
+  Size/request:	293 bytes
+
+Response time histogram:
+  0.000 [1]	|
+  1.121 [63607]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  2.243 [3]	|
+  3.364 [5]	|
+  4.485 [3]	|
+  5.607 [1]	|
+  6.728 [0]	|
+  7.849 [0]	|
+  8.970 [0]	|
+  10.092 [0]	|
+  11.213 [1]	|
+
+
+Latency distribution:
+  10%% in 0.0005 secs
+  25%% in 0.0006 secs
+  50%% in 0.0010 secs
+  75%% in 0.0018 secs
+  90%% in 0.0044 secs
+  95%% in 0.0168 secs
+  99%% in 0.0492 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0017 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0028 secs
+  resp wait:	0.0049 secs, 0.0002 secs, 11.2128 secs
+  resp read:	0.0000 secs, 0.0000 secs, 0.0022 secs
+
+Status code distribution:
+  [200]	63621 responses
+
+Error distribution:
+  [1]	Get "http://192.168.122.200/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+
+
+--- Eşzamanlılık: 25 | 30s ---
+
+Summary:
+  Total:	46.3017 secs
+  Slowest:	19.5702 secs
+  Fastest:	0.0002 secs
+  Average:	0.0225 secs
+  Requests/sec:	730.7074
+  
+  Total data:	9911897 bytes
+  Size/request:	293 bytes
+
+Response time histogram:
+  0.000 [1]	|
+  1.957 [33775]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  3.914 [36]	|
+  5.871 [11]	|
+  7.828 [0]	|
+  9.785 [0]	|
+  11.742 [3]	|
+  13.699 [0]	|
+  15.656 [0]	|
+  17.613 [0]	|
+  19.570 [3]	|
+
+
+Latency distribution:
+  10%% in 0.0006 secs
+  25%% in 0.0009 secs
+  50%% in 0.0016 secs
+  75%% in 0.0033 secs
+  90%% in 0.0157 secs
+  95%% in 0.0435 secs
+  99%% in 1.0083 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0010 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0022 secs
+  resp wait:	0.0225 secs, 0.0002 secs, 19.5700 secs
+  resp read:	0.0000 secs, 0.0000 secs, 0.0024 secs
+
+Status code distribution:
+  [200]	33829 responses
+
+Error distribution:
+  [4]	Get "http://192.168.122.200/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+
+
+--- Eşzamanlılık: 50 | 30s ---
+
+Summary:
+  Total:	36.6402 secs
+  Slowest:	19.3578 secs
+  Fastest:	0.0002 secs
+  Average:	0.0410 secs
+  Requests/sec:	1015.4158
+  
+  Total data:	10900772 bytes
+  Size/request:	293 bytes
+
+Response time histogram:
+  0.000 [1]	|
+  1.936 [37127]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  3.872 [55]	|
+  5.807 [14]	|
+  7.743 [5]	|
+  9.679 [0]	|
+  11.615 [1]	|
+  13.551 [0]	|
+  15.486 [0]	|
+  17.422 [0]	|
+  19.358 [1]	|
+
+
+Latency distribution:
+  10%% in 0.0007 secs
+  25%% in 0.0012 secs
+  50%% in 0.0024 secs
+  75%% in 0.0075 secs
+  90%% in 0.0538 secs
+  95%% in 0.0749 secs
+  99%% in 1.0237 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0033 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0026 secs
+  resp wait:	0.0409 secs, 0.0002 secs, 19.3577 secs
+  resp read:	0.0000 secs, 0.0000 secs, 0.0024 secs
+
+Status code distribution:
+  [200]	37204 responses
+
+Error distribution:
+  [1]	Get "http://192.168.122.200/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+
+
+--- Eşzamanlılık: 100 | 30s ---
+
+Summary:
+  Total:	45.9244 secs
+  Slowest:	19.5777 secs
+  Fastest:	0.0002 secs
+  Average:	0.0502 secs
+  Requests/sec:	1313.2235
+  
+  Total data:	17669658 bytes
+  Size/request:	293 bytes
+
+Response time histogram:
+  0.000 [1]	|
+  1.958 [60162]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  3.916 [102]	|
+  5.873 [24]	|
+  7.831 [8]	|
+  9.789 [0]	|
+  11.747 [7]	|
+  13.704 [0]	|
+  15.662 [0]	|
+  17.620 [0]	|
+  19.578 [2]	|
+
+
+Latency distribution:
+  10%% in 0.0007 secs
+  25%% in 0.0015 secs
+  50%% in 0.0044 secs
+  75%% in 0.0253 secs
+  90%% in 0.0760 secs
+  95%% in 0.0887 secs
+  99%% in 1.0283 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0075 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0022 secs
+  resp wait:	0.0501 secs, 0.0002 secs, 19.5776 secs
+  resp read:	0.0000 secs, 0.0000 secs, 0.0026 secs
+
+Status code distribution:
+  [200]	60306 responses
+
+Error distribution:
+  [3]	Get "http://192.168.122.200/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+
+
+========================================
+ ÖZET
+========================================
+  concurrency=10 | RPS=483.7103 | P50=in | P99=in
+  concurrency=25 | RPS=635.3711 | P50=in | P99=in
+  concurrency=50 | RPS=1185.5679 | P50=in | P99=in
+  concurrency=100 | RPS=1190.3619 | P50=in | P99=in
+========================================

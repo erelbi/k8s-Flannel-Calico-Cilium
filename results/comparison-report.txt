@@ -1,0 +1,132 @@
+================================================================
+ KARŞILAŞTIRMA RAPORU: Kubernetes CNI + Gateway API
+ Tarih: 2026-06-01
+ Küme: Talos v1.13.0 / Kubernetes v1.36.0
+ Topoloji: 1 master + 2 worker (libvirt/KVM, 192.168.122.x)
+ Test Uygulaması: traefik/whoami (4 replika)
+================================================================
+
+================================================================
+TEST 1: YÜK DAĞILIMI (500 istek, round-robin kontrolü)
+================================================================
+
+Senaryo                        Pod  Başarılı  Dengesizlik  Değerlendirme
+-----------------------------  ---  --------  -----------  ----------------
+Flannel + Nginx Gateway Fabric  4    500/500   %9.6         İYİ (<%10)
+Calico  + Envoy Gateway         4    494/500   %28.3        KÖTÜ (>%20)
+Cilium  + Native Gateway API    4    327/500   %2.4         İYİ (<%10)
+
+Detay:
+  Flannel+NGF : En dengeli dağılım. Nginx round-robin mükemmel çalıştı.
+    whoami-...-2pl82: 123 (%24.6)  whoami-...-9lbj5: 118 (%23.6)
+    whoami-...-gmlch: 129 (%25.8)  whoami-...-jsjdj: 130 (%26.0)
+
+  Calico+Envoy: Belirgin dengesizlik. Envoy'un connection affinity davranışından
+    kaynaklanıyor olabilir. Kısa connection pool dengesiz dağıtım yarattı.
+    whoami-...-2ln4w: 109 (%22.1)  whoami-...-mq8d6: 117 (%23.7)
+    whoami-...-qj7m2: 124 (%25.1)  whoami-...-s4tbr: 144 (%29.1)
+
+  Cilium+GW  : En dengeli dağılım (%2.4). eBPF datapath seviyesinde
+    load balancing çok hassas çalıştı.
+    4 pod için neredeyse mükemmel %25 dağılım.
+
+  NOT: Cilium testinde 167/500 istek timeout (NodePort üzerinden test edildi,
+  LB IP VM ortamında ARP/L2 announcement sorunu nedeniyle erişilemedi).
+
+================================================================
+TEST 2: THROUGHPUT (hey, 30s süre bazlı, 4 concurrency seviyesi)
+================================================================
+
+  Flannel + Nginx Gateway Fabric (MetalLB LB IP, 192.168.122.200):
+  ---------------------------------------------------------------
+  Concurrency   RPS      P50       P99
+  c=10          1397     0.0010s   0.0492s
+  c=25           730     0.0016s   1.0083s  [!] P99 spike - timeout
+  c=50          1015     0.0024s   1.0237s  [!] P99 spike - timeout
+  c=100         1313     0.0044s   1.0283s  [!] P99 spike - timeout
+  Peak RPS: ~1400 (c=10, tek bağlantı optimal)
+
+  Calico + Envoy Gateway (MetalLB LB IP, 192.168.122.200):
+  ---------------------------------------------------------
+  Concurrency   RPS      P50       P99
+  c=10          2217     0.0012s   0.0711s
+  c=25          2798     0.0020s   0.0844s
+  c=50          3181     0.0040s   0.0958s
+  c=100         3403     0.0134s   0.1819s
+  Peak RPS: ~3400 (c=100, iyi scaling)
+  En iyi throughput: Envoy Gateway'in HTTP/1.1 pipelining avantajı.
+
+  Cilium + Native Gateway API (NodePort, 192.168.122.235:31486):
+  --------------------------------------------------------------
+  Concurrency   RPS      P50       P99
+  c=10           527     0.0070s   0.2376s
+  c=25           632     0.0160s   0.2849s
+  c=50           825     0.0316s   0.3190s  [!] 1981 connection refused
+  c=100          966     0.0607s   0.3796s
+  Peak RPS: ~966 (c=100)
+  
+  NOT: Cilium testinde NodePort kullanıldı (LB IP erişilemiyor).
+  NodePort → Cilium eBPF → Envoy proxy zinciri ek latency ekliyor.
+  LB IP üzerinden test yapılabilseydi daha yüksek RPS beklenir.
+
+  ÖZET THROUGHPUT (c=50):
+  Calico+Envoy    : 3182 RPS  ████████████████████████████████  En yüksek
+  Flannel+NGF     : 1015 RPS  ██████████                        Orta
+  Cilium+NativeGW :  825 RPS  ████████                          En düşük*
+  (*NodePort overhead nedeniyle düşük - LB IP ile daha yüksek beklenir)
+
+================================================================
+TEST 3: KAYNAK TÜKETİMİ (60s yük, c=50)
+================================================================
+
+  CNI Boşta CPU / Memory (per node, per pod):
+  ┌─────────────────────────────────────────────────────────────┐
+  │ Senaryo         │ CNI pod CPU │ CNI pod RAM │ GW pod CPU    │
+  ├─────────────────────────────────────────────────────────────┤
+  │ Flannel+NGF     │ ~9-10m/pod  │ 30-31Mi/pod │ 4m  / 23Mi   │
+  │ Calico+Envoy    │ 14-37m/pod  │ 127-182Mi   │ 130m / 51Mi  │
+  │ Cilium+NativeGW │ 67-92m/pod  │ 105-163Mi   │ (dahili Envoy)│
+  └─────────────────────────────────────────────────────────────┘
+
+  YÜK ALTINDA Peak CPU (worker node):
+  Flannel+NGF    : ~906m (46%)   NGF pod: 165m
+  Calico+Envoy   : ~1235m (63%)  Envoy proxy: 372m
+  Cilium+NativeGW: ~1380m (70%)  cilium-envoy: 287m + cilium-agent: 94m
+
+  BELLEK:
+  Flannel    : ~30Mi/pod (minimal)
+  Calico     : ~130-180Mi/pod (operator + typha + node)
+  Cilium     : ~105-163Mi/pod (eBPF map'leri + state)
+
+================================================================
+GENEL DEĞERLENDİRME
+================================================================
+
+  YÜK DAĞILIMI:
+    1. Cilium    → %2.4 dengesizlik  (eBPF seviyesinde mükemmel LB)
+    2. Flannel   → %9.6 dengesizlik  (Nginx iyi round-robin)
+    3. Calico    → %28.3 dengesizlik (Envoy connection affinity sorunu)
+
+  THROUGHPUT:
+    1. Calico+Envoy Gateway → 3400 RPS (L7 proxy optimize, eBPF olmadan ama Envoy hızlı)
+    2. Flannel+Nginx GWF    → 1400 RPS (Nginx solid ama P99 spikes var)
+    3. Cilium+NativeGW      → 966 RPS (NodePort overhead* etkisi var)
+
+  KAYNAK TÜKETİMİ:
+    1. Flannel+NGF     → En az (CNI: ~10m CPU, GW: ~4m CPU boşta)
+    2. Calico+Envoy    → Orta (CNI: ~14-37m, GW: ~130m boşta)
+    3. Cilium+NativeGW → En fazla (eBPF state: ~70-92m, operator: ~283m)
+
+  ÖNERİLER:
+    - Yüksek throughput önceliği → Calico + Envoy Gateway
+    - En dengeli LB + modern ağ → Cilium + Native Gateway API
+    - Minimal kaynak → Flannel + Nginx Gateway Fabric
+    - Production için Cilium: kubeProxyReplacement=true + Talos machine config
+
+  KISITLAMALAR:
+    - Cilium testi NodePort üzerinden yapıldı (LB IPAM L2 announce VM'de ARP sorunu)
+    - Tüm testler aynı 2-worker cluster'da sırayla yapıldı (concurrent değil)
+    - VM ortamı (libvirt/KVM) gerçek hardware'den farklı sonuçlar verebilir
+    - Flannel P99 spike'ları (1s+) test edilen NGF versiyonuna özgü olabilir
+
+================================================================

@@ -1,0 +1,44 @@
+# Cilium Helm değerleri — Talos + Gateway API
+# K8s 1.36 için güncel Cilium sürümü gereklidir
+
+# Ağ yapılandırması
+ipam:
+  mode: kubernetes          # Mevcut küme pod CIDR'ını kullan (10.244.0.0/16)
+
+# kube-proxy hâlâ çalıştığı için strict replacement gerekmez
+kubeProxyReplacement: false
+
+# Talos API server bilgisi
+k8sServiceHost: 192.168.122.73
+k8sServicePort: 6443
+
+# Gateway API desteği
+gatewayAPI:
+  enabled: true
+  # Cilium kendi Envoy proxy'sini kullanır
+
+# LB IPAM — MetalLB yerine Cilium kendi IP atamasını yapar
+# (MetalLB zaten kurulmayacak bu senaryoda)
+lbIPAM:
+  enabled: true
+
+# L2 announcement için
+l2announcements:
+  enabled: true
+
+# Envoy proxy (Gateway için gerekli)
+envoy:
+  enabled: true
+
+# Hubble gözlemlenebilirlik (isteğe bağlı, kaynak tüketimini artırır)
+hubble:
+  enabled: false
+
+# Talos uyumluluğu
+cni:
+  install: true
+  chainingMode: none
+
+# Mevcut pod CIDR
+clusterPoolIPv4PodCIDRList:
+- 10.244.0.0/16

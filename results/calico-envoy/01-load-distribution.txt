@@ -1,0 +1,16 @@
+========================================
+ SONUÇ: Yük Dağılımı — calico-envoy
+ Tarih: Sun 31 May 23:55:10 +03 2026
+========================================
+Toplam: 500 | Başarılı: 494 | Hata: 0 | Pod: 4
+Beklenen/pod: 123
+
+--- Pod Dağılımı ---
+  whoami-6849d795cb-2ln4w | 109 istek | %22.1 | sapma: -11.4%
+  whoami-6849d795cb-mq8d6 | 117 istek | %23.7 | sapma: -4.9%
+  whoami-6849d795cb-qj7m2 | 124 istek | %25.1 | sapma: +0.8%
+  whoami-6849d795cb-s4tbr | 144 istek | %29.1 | sapma: +17.1%
+
+Dengesizlik: %28.3
+Değerlendirme: KÖTÜ
+========================================

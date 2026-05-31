@@ -1,0 +1,19 @@
+========================================
+ SONUÇ: Yük Dağılımı — cilium-gateway
+ Tarih: Mon  1 Jun 01:34:40 +03 2026
+ NOT: NodePort (http://192.168.122.235:31486) kullanıldı
+ (Cilium LB IPAM L2 announce VM'de ARP sorunlu)
+========================================
+Toplam: 500 | Başarılı: 327 | Hata: 167 | Pod: 4
+Beklenen/pod: 81
+
+--- Pod Dağılımı ---
+  whoami-6849d795cb-5qgxx | 82 istek | %25.1 | sapma: +1.2%
+  whoami-6849d795cb-ghhth | 81 istek | %24.8 | sapma: +0.0%
+  whoami-6849d795cb-jlnhv | 81 istek | %24.8 | sapma: +0.0%
+  whoami-6849d795cb-lsx82 | 83 istek | %25.4 | sapma: +2.5%
+
+Dengesizlik: %2.4
+Değerlendirme: İYİ (<%10)
+Değerlendirme: ORTA
+========================================

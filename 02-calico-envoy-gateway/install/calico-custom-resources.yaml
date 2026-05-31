@@ -1,0 +1,23 @@
+---
+# Calico IPPool — Flannel ile aynı CIDR (10.244.0.0/16) kullanılıyor
+# Mevcut küme pod CIDR'ı değiştirilmeden Calico devreye alınır
+apiVersion: operator.tigera.io/v1
+kind: Installation
+metadata:
+  name: default
+spec:
+  calicoNetwork:
+    ipPools:
+    - name: default-ipv4-pool
+      cidr: 10.244.0.0/16
+      encapsulation: VXLAN   # Flannel ile aynı encapsulation tipi
+      natOutgoing: Enabled
+      nodeSelector: all()
+  # Talos için: Flannel'dan gelen kube-proxy ile uyumlu mod
+  flexVolumePath: /opt/libexec/kubernetes/kubelet-plugins/volume/exec/
+---
+apiVersion: operator.tigera.io/v1
+kind: APIServer
+metadata:
+  name: default
+spec: {}

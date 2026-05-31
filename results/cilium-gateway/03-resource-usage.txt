@@ -1,0 +1,131 @@
+========================================
+ SONUÇ: Kaynak Tüketimi — cilium-gateway
+ Tarih: Mon  1 Jun 01:37:45 +03 2026
+========================================
+
+=== POD LİSTESİ ===
+NAME                                    READY   STATUS    RESTARTS      AGE
+cilium-9qz97                            1/1     Running   0             5m9s
+cilium-envoy-cc75f                      1/1     Running   0             5m7s
+cilium-envoy-kbkpc                      1/1     Running   0             5m7s
+cilium-envoy-p9nwx                      1/1     Running   0             4m54s
+cilium-jdkfs                            1/1     Running   0             4m58s
+cilium-operator-5654dbb689-74bp4        1/1     Running   0             15m
+cilium-operator-5654dbb689-zkg7t        1/1     Running   5 (16m ago)   28m
+cilium-ph75q                            1/1     Running   0             5m9s
+---
+NAME                      READY   STATUS    RESTARTS   AGE   IP            NODE            NOMINATED NODE   READINESS GATES
+whoami-6849d795cb-5qgxx   1/1     Running   0          14m   10.244.1.21   talos-ek8-5k3   <none>           <none>
+whoami-6849d795cb-ghhth   1/1     Running   0          14m   10.244.0.64   talos-3y5-3to   <none>           <none>
+whoami-6849d795cb-jlnhv   1/1     Running   0          14m   10.244.0.67   talos-3y5-3to   <none>           <none>
+whoami-6849d795cb-lsx82   1/1     Running   0          14m   10.244.1.37   talos-ek8-5k3   <none>           <none>
+
+=== BOŞ DURUM ===
+-- Node --
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   768m         39%      941Mi           64%         
+talos-ek8-5k3   538m         27%      1049Mi          71%         
+talos-nb8-x1b   1996m        67%      3010Mi          57%         
+-- Cilium (kube-system) --
+NAME                                    CPU(cores)   MEMORY(bytes)   
+cilium-9qz97                            67m          105Mi           
+cilium-envoy-cc75f                      6m           28Mi            
+cilium-envoy-kbkpc                      5m           15Mi            
+cilium-envoy-p9nwx                      5m           31Mi            
+cilium-jdkfs                            82m          155Mi           
+cilium-operator-5654dbb689-74bp4        283m         160Mi           
+cilium-operator-5654dbb689-zkg7t        3m           26Mi            
+cilium-ph75q                            92m          163Mi           
+-- test-app --
+NAME                      CPU(cores)   MEMORY(bytes)   
+whoami-6849d795cb-5qgxx   1m           8Mi             
+whoami-6849d795cb-ghhth   1m           7Mi             
+whoami-6849d795cb-jlnhv   1m           11Mi            
+whoami-6849d795cb-lsx82   36m          7Mi             
+
+=== YÜK ALTINDA (60s, c=50) ===
+--- Örnek 1/6 (01:37:50) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   768m         39%      941Mi           64%         
+talos-ek8-5k3   538m         27%      1049Mi          71%         
+talos-nb8-x1b   1996m        67%      3010Mi          57%         
+  Cilium:
+cilium-9qz97                            67m          105Mi           
+cilium-envoy-cc75f                      6m           28Mi            
+cilium-envoy-kbkpc                      5m           15Mi            
+cilium-envoy-p9nwx                      5m           31Mi            
+cilium-jdkfs                            82m          155Mi           
+cilium-operator-5654dbb689-74bp4        283m         160Mi           
+--- Örnek 2/6 (01:38:01) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   991m         50%      941Mi           64%         
+talos-ek8-5k3   561m         28%      1048Mi          71%         
+talos-nb8-x1b   1971m        66%      3011Mi          57%         
+  Cilium:
+cilium-9qz97                            70m          106Mi           
+cilium-envoy-cc75f                      6m           28Mi            
+cilium-envoy-kbkpc                      5m           15Mi            
+cilium-envoy-p9nwx                      5m           31Mi            
+cilium-jdkfs                            82m          155Mi           
+cilium-operator-5654dbb689-74bp4        299m         160Mi           
+--- Örnek 3/6 (01:38:11) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   1354m        69%      942Mi           64%         
+talos-ek8-5k3   873m         44%      1053Mi          72%         
+talos-nb8-x1b   2061m        69%      3016Mi          58%         
+  Cilium:
+cilium-9qz97                            70m          106Mi           
+cilium-envoy-cc75f                      252m         28Mi            
+cilium-envoy-kbkpc                      5m           15Mi            
+cilium-envoy-p9nwx                      6m           31Mi            
+cilium-jdkfs                            81m          155Mi           
+cilium-operator-5654dbb689-74bp4        308m         160Mi           
+--- Örnek 4/6 (01:38:21) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   1354m        69%      942Mi           64%         
+talos-ek8-5k3   873m         44%      1053Mi          72%         
+talos-nb8-x1b   2061m        69%      3016Mi          58%         
+  Cilium:
+cilium-9qz97                            70m          106Mi           
+cilium-envoy-cc75f                      252m         28Mi            
+cilium-envoy-kbkpc                      5m           15Mi            
+cilium-envoy-p9nwx                      6m           31Mi            
+cilium-jdkfs                            81m          155Mi           
+cilium-operator-5654dbb689-74bp4        308m         160Mi           
+--- Örnek 5/6 (01:38:31) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   1335m        68%      942Mi           64%         
+talos-ek8-5k3   875m         44%      1052Mi          71%         
+talos-nb8-x1b   2080m        70%      3022Mi          58%         
+  Cilium:
+cilium-9qz97                            70m          107Mi           
+cilium-envoy-cc75f                      284m         28Mi            
+cilium-envoy-kbkpc                      5m           15Mi            
+cilium-envoy-p9nwx                      6m           31Mi            
+cilium-jdkfs                            94m          159Mi           
+cilium-operator-5654dbb689-74bp4        292m         160Mi           
+--- Örnek 6/6 (01:38:42) ---
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   1380m        70%      944Mi           64%         
+talos-ek8-5k3   817m         41%      1054Mi          72%         
+talos-nb8-x1b   2097m        71%      3051Mi          58%         
+  Cilium:
+cilium-9qz97                            77m          106Mi           
+cilium-envoy-cc75f                      287m         28Mi            
+cilium-envoy-kbkpc                      5m           15Mi            
+cilium-envoy-p9nwx                      6m           31Mi            
+cilium-jdkfs                            86m          159Mi           
+cilium-operator-5654dbb689-74bp4        293m         160Mi           
+
+=== SOĞUMA ===
+NAME            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+talos-3y5-3to   1184m        60%      944Mi           64%         
+talos-ek8-5k3   771m         39%      1055Mi          72%         
+talos-nb8-x1b   2030m        68%      3051Mi          58%         
+cilium-9qz97                            69m          106Mi           
+cilium-envoy-cc75f                      237m         28Mi            
+cilium-envoy-kbkpc                      6m           15Mi            
+cilium-envoy-p9nwx                      7m           31Mi            
+cilium-jdkfs                            90m          160Mi           
+cilium-operator-5654dbb689-74bp4        304m         160Mi           
+========================================
